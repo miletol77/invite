@@ -4,32 +4,46 @@
 <title>U'RE INVITED!!</title>
 <style>
   body {
-    background-image: url("abstract-background-with-glowing-sun-rays-design_1048-21273.jpg.avif");
-    background-size: cover;
-    background-repeat: no-repeat;
+    background: radial-gradient(ellipse at center, #090d1e 0%, #020308 60%, #000000 100%);
+    background-color: #000000;
     background-attachment: fixed;
     font-family: "Comic Sans MS", "Comic Sans", cursive;
     color: #00ff00;
     text-align: center;
+    margin: 0;
+    padding: 20px;
+    overflow-x: hidden;
+  }
+  #starfield {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 20001;
+    pointer-events: none;
   }
   h1 {
     color: #ff0000;
     font-family: "Impact", sans-serif;
     font-size: 50px;
-    text-shadow: 2px 2px 4px #ffff00;
+    text-shadow: 0 0 12px rgba(255, 255, 0, 0.9), 2px 2px 4px #ffff00;
   }
   h2 {
     color: #ffff00;
     font-family: "Times New Roman", serif;
     font-size: 30px;
+    text-shadow: 0 0 10px rgba(255, 255, 0, 0.6);
   }
   p {
     color: #00ffff;
     font-size: 20px;
+    text-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
   }
   .cringe {
     color: #ff00ff;
     font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 0, 255, 0.7);
   }
   .blinking {
     animation: blinker 1s linear infinite;
@@ -71,7 +85,7 @@
   .expect-button {
     display: inline-block;
     margin-top: 20px;
-    margin-bottom: 20px; /* Added vertical spacing */
+    margin-bottom: 20px;
     padding: 10px 20px;
     border: 3px solid #ffff00;
     border-radius: 15px;
@@ -107,47 +121,208 @@
     font-size: 40px;
     color: #fff;
     cursor: pointer;
-    z-index: 10000; /* Ensure it's above the GIF */
+    z-index: 10000;
     font-family: sans-serif;
     text-shadow: 2px 2px 4px #ff0000;
   }
   .close-button:hover {
     color: #ff00ff;
   }
+  #intro-overlay {
+    position: fixed;
+    inset: 0;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20000;
+    overflow: hidden;
+    opacity: 1;
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  #intro-overlay.fade-out {
+    opacity: 0;
+    transform: scale(1.08);
+    pointer-events: none;
+  }
+  #intro-overlay img {
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    opacity: 0.72;
+    animation: gifPulse 1.4s ease-in-out infinite;
+  }
+  @keyframes gifPulse {
+    0%, 100% {
+      transform: scale(1);
+      filter: saturate(1.2) contrast(1.05) brightness(0.95);
+    }
+    50% {
+      transform: scale(1.06);
+      filter: saturate(1.45) contrast(1.12) brightness(1.15);
+    }
+  }
+  #main-content {
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  #main-content.visible {
+    opacity: 1;
+  }
+  #main-content > *:not(script) {
+    opacity: 0;
+    transform: translateY(28px) scale(0.92);
+    filter: blur(8px);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s ease;
+  }
+  #main-content.visible > *:not(script) {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+  .button-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+    margin-bottom: 40px;
+  }
+  .button-row .register-button {
+    margin-top: 0;
+  }
+  .afterparty-button {
+    display: inline-block;
+    padding: 15px 30px;
+    background-color: #00ffff;
+    color: #ff00ff;
+    border: 5px dashed #ffff00;
+    font-family: "Brush Script MT", cursive;
+    font-size: 30px;
+    text-decoration: none;
+    text-shadow: 2px 2px 4px #000000;
+    box-shadow: 0 0 15px #00ffff, 0 0 25px #00ffff;
+    transition: all 0.3s ease;
+  }
+  .afterparty-button:hover {
+    background-color: #ff00ff;
+    color: #ffff00;
+    border-color: #00ffff;
+    box-shadow: 0 0 20px #ff00ff, 0 0 30px #ff00ff;
+    transform: scale(1.1);
+  }
+  .walk-section {
+    margin: 35px auto 20px;
+    max-width: 780px;
+    padding: 20px;
+    border: 2px dashed rgba(0, 255, 255, 0.45);
+    border-radius: 18px;
+    background: rgba(0, 0, 0, 0.45);
+    box-shadow: 0 0 25px rgba(255, 0, 255, 0.2);
+  }
+  .walk-caption {
+    color: #ffff00;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0 0 15px 0;
+    text-shadow: 0 0 12px rgba(255, 255, 0, 0.8);
+  }
+  .walk-stage {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 10px 15px;
+    overflow: hidden;
+  }
+  .walk-track {
+    flex: 1 1 260px;
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+  }
+  .hasbullah-walk-video {
+    width: 140px;
+    height: auto;
+    mix-blend-mode: screen;
+    border-radius: 10px;
+    animation: walkToRegister 5.5s ease-in-out infinite;
+  }
+  @keyframes walkToRegister {
+    0% {
+      transform: translateX(0) scale(0.95);
+    }
+    70% {
+      transform: translateX(calc(-100% - 40px)) scale(1.05);
+    }
+    85% {
+      transform: translateX(calc(-100% - 40px)) scale(1.05);
+    }
+    100% {
+      transform: translateX(0) scale(0.95);
+    }
+  }
+  .walk-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    z-index: 2;
+  }
+  .walk-actions .register-button {
+    margin-top: 0;
+  }
 </style>
 </head>
 <body>
-  <marquee><h1>*** YOU ARE INVITED TO THE MOST EPIC CHRISTMAS PARTY EVER ***</h1></marquee>
+  <canvas id="starfield"></canvas>
 
- <div style="width: 200px; margin: auto;">
-    <div class="tenor-gif-embed" data-postid="10565316" data-share-method="host" data-aspect-ratio="0.732026" data-width="100%"><a href="https://tenor.com/view/feliznavidad-santa-dance-dancing-christmas-lights-merry-christmas-gif-10565316"></a><a href="https://tenor.com/search/feliznavidad-gifs"></a></div>
+  <div id="intro-overlay">
+    <img src="giphy.gif" alt="Christmas Party Intro">
   </div>
-<script type="text/javascript" async src="https://tenor.com/embed.js"></script>
 
-  <h2>When?</h2>
-  <p class="cringe">On the 13th of December!</p>
+  <div id="main-content">
+    <marquee><h1>*** YOU ARE INVITED TO THE MOST EPIC CHRISTMAS PARTY EVER ***</h1></marquee>
 
-  <h2>Where?</h2>
-  <p>At Max and Moritz's place: <span style="color: #ffffff;">Untere Augartenstrasse 4</span></p>
+    <div style="width: 200px; margin: auto;">
+      <div class="tenor-gif-embed" data-postid="10565316" data-share-method="host" data-aspect-ratio="0.732026" data-width="100%"><a href="https://tenor.com/view/feliznavidad-santa-dance-dancing-christmas-lights-merry-christmas-gif-10565316"></a><a href="https://tenor.com/search/feliznavidad-gifs"></a></div>
+    </div>
+    <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
 
-  <h2>Why?</h2>
-  <p>Because Christmas is coming and we need to party!</p>
+    <h2>When?</h2>
+    <p class="cringe">On 12.12.2026 at 18:00!</p>
 
-  <div style="width: 200px; margin: auto;">
-    <div class="tenor-gif-embed" data-postid="5913693763173938882" data-share-method="host" data-aspect-ratio="1" data-width="100%"><a href="https://tenor.com/view/merry-christmas-and-happy-2023-gif-5913693763173938882"></a><a href="https://tenor.com/search/merry-gifs"></a></div>
+    <h2>Where?</h2>
+    <p>At Max & Moritz place: <span style="color: #ffffff;">Untere Augartenstrasse 4</span></p>
+
+    <h2 class="blinking">BE THERE OR BE SQUARE!</h2>
+
+    <div style="width: 200px; margin: auto;">
+      <div class="tenor-gif-embed" data-postid="25938150" data-share-method="host" data-aspect-ratio="1.28514" data-width="100%"><a href="https://tenor.com/view/holy-cow-holy-cow-gif-25938150"></a><a href="https://tenor.com/search/holy+cow-gifs"></a></div>
+    </div>
+    <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+
+    <p class="expect-button" onclick="showRickRoll()">IMPORTANT INFORMATION</p>
+
+    <div class="walk-section">
+      <p class="walk-caption">Me going to the party knowing I'll get drunk:</p>
+      <div class="walk-stage">
+        <div class="walk-actions">
+          <a href="https://www.termino.gv.at/meet/p/cc89d4e814df1326ee7f5021460a3bc8-668596" class="register-button">REGISTER NOW!</a>
+          <a href="" class="afterparty-button" onclick="if(!this.getAttribute('href')) return false;">potential afterparty</a>
+        </div>
+        <div class="walk-track">
+          <video class="hasbullah-walk-video" src="videoplayback-black.mp4" autoplay loop muted playsinline></video>
+        </div>
+      </div>
+    </div>
   </div>
-<script type="text/javascript" async src="https://tenor.com/embed.js"></script>
-
-  <h2 class="blinking">BE THERE OR BE SQUARE!</h2>
-
-  <div style="width: 200px; margin: auto;">
-    <div class="tenor-gif-embed" data-postid="25938150" data-share-method="host" data-aspect-ratio="1.28514" data-width="100%"><a href="https://tenor.com/view/holy-cow-holy-cow-gif-25938150"></a><a href="https://tenor.com/search/holy+cow-gifs"></a></div>
-  </div>
-<script type="text/javascript" async src="https://tenor.com/embed.js"></script>
-
-  <p class="expect-button" onclick="showRickRoll()">IMPORTANT INFORMATION</p>
-
-  <a href="https://www.termino.gv.at/meet/p/b3a2caed25ada8b32593909662e18835-512878" class="register-button">REGISTER NOW!</a>
 
   <div id="rickroll-gif" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.9); z-index: 9999; justify-content: center; align-items: center;">
     <span class="close-button" onclick="showRickRoll()">X</span>
@@ -155,6 +330,22 @@
   </div>
 
   <script>
+    window.addEventListener('DOMContentLoaded', function() {
+      var overlay = document.getElementById('intro-overlay');
+      var mainContent = document.getElementById('main-content');
+      var items = mainContent.querySelectorAll(':scope > *:not(script)');
+      items.forEach(function(el, index) {
+        el.style.transitionDelay = (index * 0.1) + 's';
+      });
+      setTimeout(function() {
+        overlay.classList.add('fade-out');
+        mainContent.classList.add('visible');
+        setTimeout(function() {
+          overlay.style.display = 'none';
+        }, 1000);
+      }, 2800);
+    });
+
     function showRickRoll() {
       var rickRollGif = document.getElementById('rickroll-gif');
       if (rickRollGif.style.display === 'none') {
@@ -163,7 +354,79 @@
         rickRollGif.style.display = 'none';
       }
     }
-  </script>
 
+    (function() {
+      var canvas = document.getElementById('starfield');
+      var ctx = canvas.getContext('2d');
+      var stars = [];
+      var numStars = 220;
+      var width, height, cx, cy;
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        cx = width / 2;
+        cy = height / 2;
+      }
+
+      function createStar() {
+        return {
+          x: (Math.random() - 0.5) * width * 1.5,
+          y: (Math.random() - 0.5) * height * 1.5,
+          z: Math.random() * width,
+          speed: 1.5 + Math.random() * 2.5,
+          twinkle: Math.random() * Math.PI * 2
+        };
+      }
+
+      function init() {
+        resize();
+        stars = [];
+        for (var i = 0; i < numStars; i++) {
+          stars.push(createStar());
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (var i = 0; i < stars.length; i++) {
+          var s = stars[i];
+          s.z -= s.speed;
+          s.twinkle += 0.04;
+
+          if (s.z <= 1) {
+            stars[i] = createStar();
+            stars[i].z = width;
+            continue;
+          }
+
+          var k = 280 / s.z;
+          var px = s.x * k + cx;
+          var py = s.y * k + cy;
+
+          if (px < 0 || px > width || py < 0 || py > height) {
+            stars[i] = createStar();
+            stars[i].z = width;
+            continue;
+          }
+
+          var size = Math.max(0.6, (1 - s.z / width) * 3.2);
+          var alpha = Math.min(1, (1 - s.z / width) * (0.7 + 0.3 * Math.sin(s.twinkle)));
+
+          ctx.beginPath();
+          ctx.arc(px, py, size, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 255, 255, ' + alpha.toFixed(2) + ')';
+          ctx.fill();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      init();
+      animate();
+    })();
+  </script>
 </body>
 </html>

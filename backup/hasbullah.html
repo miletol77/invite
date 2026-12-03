@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>U'RE INVITED!! (Hasbullah Edition)</title>
+<style>
+  body {
+    background: radial-gradient(ellipse at center, #090d1e 0%, #020308 60%, #000000 100%);
+    background-color: #000000;
+    background-attachment: fixed;
+    font-family: "Comic Sans MS", "Comic Sans", cursive;
+    color: #00ff00;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+    overflow-x: hidden;
+  }
+  #starfield {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 20001;
+    pointer-events: none;
+  }
+  h1 {
+    color: #ff0000;
+    font-family: "Impact", sans-serif;
+    font-size: 50px;
+    text-shadow: 0 0 12px rgba(255, 255, 0, 0.9), 2px 2px 4px #ffff00;
+  }
+  h2 {
+    color: #ffff00;
+    font-family: "Times New Roman", serif;
+    font-size: 30px;
+    text-shadow: 0 0 10px rgba(255, 255, 0, 0.6);
+  }
+  p {
+    color: #00ffff;
+    font-size: 20px;
+    text-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
+  }
+  .cringe {
+    color: #ff00ff;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 0, 255, 0.7);
+  }
+  .blinking {
+    animation: blinker 1s linear infinite;
+  }
+  @keyframes blinker {
+    50% {
+      opacity: 0;
+    }
+  }
+  .expect-button {
+    display: inline-block;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    padding: 10px 20px;
+    border: 3px solid #ffff00;
+    border-radius: 15px;
+    background-color: #000000;
+    color: #00ff00;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    animation: pulse 2s infinite;
+    transition: all 0.3s ease;
+  }
+  .expect-button:hover {
+    background-color: #ffff00;
+    color: #000000;
+    animation: none;
+  }
+  @keyframes pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(255, 255, 0, 0.7);
+    }
+    70% {
+      box-shadow: 0 0 0 20px rgba(255, 255, 0, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(255, 255, 0, 0);
+    }
+  }
+  .close-button {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    color: #fff;
+    cursor: pointer;
+    z-index: 10000;
+    font-family: sans-serif;
+    text-shadow: 2px 2px 4px #ff0000;
+  }
+  .close-button:hover {
+    color: #ff00ff;
+  }
+  #intro-overlay {
+    position: fixed;
+    inset: 0;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20000;
+    overflow: hidden;
+    opacity: 1;
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  #intro-overlay.fade-out {
+    opacity: 0;
+    transform: scale(1.08);
+    pointer-events: none;
+  }
+  #intro-overlay img {
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    opacity: 0.72;
+    animation: gifPulse 1.4s ease-in-out infinite;
+  }
+  @keyframes gifPulse {
+    0%, 100% {
+      transform: scale(1);
+      filter: saturate(1.2) contrast(1.05) brightness(0.95);
+    }
+    50% {
+      transform: scale(1.06);
+      filter: saturate(1.45) contrast(1.12) brightness(1.15);
+    }
+  }
+  #main-content {
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  #main-content.visible {
+    opacity: 1;
+  }
+  #main-content > *:not(script) {
+    opacity: 0;
+    transform: translateY(28px) scale(0.92);
+    filter: blur(8px);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s ease;
+  }
+  #main-content.visible > *:not(script) {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+  .hasbullah-rsvp-box {
+    margin: 30px auto;
+    max-width: 640px;
+    padding: 24px;
+    border: 4px dashed #ff00ff;
+    border-radius: 22px;
+    background: rgba(0, 0, 0, 0.55);
+    box-shadow: 0 0 25px rgba(255, 0, 255, 0.35);
+  }
+  .click-hint {
+    color: #ffff00;
+    font-size: 26px;
+    font-weight: bold;
+    margin: 0 0 12px 0;
+    animation: bounceHint 1.1s ease-in-out infinite;
+    text-shadow: 0 0 12px #ff00ff;
+  }
+  @keyframes bounceHint {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+  .hasbullah-register-link {
+    display: inline-block;
+    position: relative;
+    padding: 10px;
+    border: 4px solid #00ffff;
+    border-radius: 18px;
+    box-shadow: 0 0 20px #00ffff, 0 0 35px rgba(255, 0, 255, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .hasbullah-register-link:hover {
+    transform: scale(1.06);
+    border-color: #ffff00;
+    box-shadow: 0 0 30px #ffff00, 0 0 45px #ff00ff;
+  }
+  .hasbullah-video {
+    display: block;
+    width: 220px;
+    height: auto;
+    mix-blend-mode: screen;
+    border-radius: 12px;
+  }
+  .rsvp-badge {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 16px;
+    background: #ff00ff;
+    color: #ffff00;
+    font-family: "Impact", sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    border-radius: 999px;
+    box-shadow: 0 0 12px #ff00ff;
+  }
+  .fine-print {
+    color: #cccccc;
+    font-size: 14px;
+    margin-top: 14px;
+    line-height: 1.4;
+  }
+  .vibe-box {
+    margin: 25px auto;
+    max-width: 560px;
+    padding: 18px;
+    border: 2px solid #00ff00;
+    border-radius: 16px;
+    background: rgba(0, 20, 10, 0.45);
+  }
+  .vibe-button {
+    padding: 10px 22px;
+    font-family: "Comic Sans MS", "Comic Sans", cursive;
+    font-size: 18px;
+    font-weight: bold;
+    background: #00ff00;
+    color: #000000;
+    border: 3px solid #ffff00;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .vibe-button:hover {
+    transform: scale(1.07);
+    background: #ffff00;
+  }
+  .vibe-status {
+    margin-top: 12px;
+    color: #ff00ff;
+    font-size: 20px;
+    font-weight: bold;
+  }
+  .afterparty-button {
+    display: inline-block;
+    margin-top: 20px;
+    margin-bottom: 40px;
+    padding: 15px 30px;
+    background-color: #00ffff;
+    color: #ff00ff;
+    border: 5px dashed #ffff00;
+    font-family: "Brush Script MT", cursive;
+    font-size: 30px;
+    text-decoration: none;
+    text-shadow: 2px 2px 4px #000000;
+    box-shadow: 0 0 15px #00ffff, 0 0 25px #00ffff;
+    transition: all 0.3s ease;
+  }
+  .afterparty-button:hover {
+    background-color: #ff00ff;
+    color: #ffff00;
+    border-color: #00ffff;
+    box-shadow: 0 0 20px #ff00ff, 0 0 30px #ff00ff;
+    transform: scale(1.1);
+  }
+</style>
+</head>
+<body>
+  <canvas id="starfield"></canvas>
+
+  <div id="intro-overlay">
+    <img src="giphy.gif" alt="Christmas Party Intro">
+  </div>
+
+  <div id="main-content">
+    <marquee><h1>*** YOU ARE INVITED TO THE MOST EPIC CHRISTMAS PARTY EVER ***</h1></marquee>
+
+    <div style="width: 200px; margin: auto;">
+      <div class="tenor-gif-embed" data-postid="10565316" data-share-method="host" data-aspect-ratio="0.732026" data-width="100%"><a href="https://tenor.com/view/feliznavidad-santa-dance-dancing-christmas-lights-merry-christmas-gif-10565316"></a><a href="https://tenor.com/search/feliznavidad-gifs"></a></div>
+    </div>
+    <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+
+    <h2>When?</h2>
+    <p class="cringe">On 12.12.2026 at 18:00!</p>
+
+    <h2>Where?</h2>
+    <p>At Moritz's place: <span style="color: #ffffff;">Untere Augartenstrasse 4</span></p>
+
+    <h2>Why?</h2>
+    <p>Because Christmas is coming and we need to party!</p>
+
+    <div style="width: 200px; margin: auto;">
+      <div class="tenor-gif-embed" data-postid="5913693763173938882" data-share-method="host" data-aspect-ratio="1" data-width="100%"><a href="https://tenor.com/view/merry-christmas-and-happy-2023-gif-5913693763173938882"></a><a href="https://tenor.com/search/merry-gifs"></a></div>
+    </div>
+    <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+
+    <h2 class="blinking">BE THERE OR BE SQUARE!</h2>
+
+    <div style="width: 200px; margin: auto;">
+      <div class="tenor-gif-embed" data-postid="25938150" data-share-method="host" data-aspect-ratio="1.28514" data-width="100%"><a href="https://tenor.com/view/holy-cow-holy-cow-gif-25938150"></a><a href="https://tenor.com/search/holy+cow-gifs"></a></div>
+    </div>
+    <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+
+    <p class="expect-button" onclick="showRickRoll()">IMPORTANT INFORMATION</p>
+
+    <div class="hasbullah-rsvp-box">
+      <p class="click-hint">👇 CLICK HASBULLAH TO REGISTER NOW! 👇</p>
+      <a href="https://www.termino.gv.at/meet/p/b3a2caed25ada8b32593909662e18835-512878" class="hasbullah-register-link" title="Click Hasbullah to Register!">
+        <video class="hasbullah-video" src="videoplayback-black.mp4" autoplay loop muted playsinline></video>
+        <span class="rsvp-badge">TAP THE BOSS TO RSVP</span>
+      </a>
+      <p class="fine-print">⚠️ Fine print: Clicking Hasbullah legally obligates you to 1) bring good vibes, 2) accept questionable Christmas karaoke, and 3) blame Moritz if you forget where you live.</p>
+    </div>
+
+    <div class="vibe-box">
+      <button class="vibe-button" onclick="cycleVibe()">Hasbullah's Party Vibe Check 🍸</button>
+      <p id="vibe-status" class="vibe-status">Level 0: Still pretending you'll only have 1 drink</p>
+    </div>
+
+    <a href="" class="afterparty-button" onclick="if(!this.getAttribute('href')) return false;">potential afterparty</a>
+  </div>
+
+  <div id="rickroll-gif" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.9); z-index: 9999; justify-content: center; align-items: center;">
+    <span class="close-button" onclick="showRickRoll()">X</span>
+    <div class="tenor-gif-embed" data-postid="22954713" data-share-method="host" data-aspect-ratio="1" data-width="100%"><a href="https://tenor.com/view/rickroll-roll-rick-never-gonna-give-you-up-never-gonna-gif-22954713">Rickroll Never Gonna Give You Up GIF</a>from <a href="https://tenor.com/search/rickroll-gifs">Rickroll GIFs</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', function() {
+      var overlay = document.getElementById('intro-overlay');
+      var mainContent = document.getElementById('main-content');
+      var items = mainContent.querySelectorAll(':scope > *:not(script)');
+      items.forEach(function(el, index) {
+        el.style.transitionDelay = (index * 0.1) + 's';
+      });
+      setTimeout(function() {
+        overlay.classList.add('fade-out');
+        mainContent.classList.add('visible');
+        setTimeout(function() {
+          overlay.style.display = 'none';
+        }, 1000);
+      }, 2800);
+    });
+
+    var vibes = [
+      "Level 0: Still pretending you'll only have 1 drink",
+      "Level 1: 'Just one Glühwein' (it's your 4th)",
+      "Level 2: Explaining your life story to a Christmas tree 🎄",
+      "Level 3: Leading an unrequested karaoke solo 🎤",
+      "Level 4: Hasbullah's Chief Chaos Officer 👑"
+    ];
+    var vibeIndex = 0;
+    function cycleVibe() {
+      vibeIndex = (vibeIndex + 1) % vibes.length;
+      document.getElementById('vibe-status').textContent = vibes[vibeIndex];
+    }
+
+    function showRickRoll() {
+      var rickRollGif = document.getElementById('rickroll-gif');
+      if (rickRollGif.style.display === 'none') {
+        rickRollGif.style.display = 'flex';
+      } else {
+        rickRollGif.style.display = 'none';
+      }
+    }
+
+    (function() {
+      var canvas = document.getElementById('starfield');
+      var ctx = canvas.getContext('2d');
+      var stars = [];
+      var numStars = 220;
+      var width, height, cx, cy;
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        cx = width / 2;
+        cy = height / 2;
+      }
+
+      function createStar() {
+        return {
+          x: (Math.random() - 0.5) * width * 1.5,
+          y: (Math.random() - 0.5) * height * 1.5,
+          z: Math.random() * width,
+          speed: 1.5 + Math.random() * 2.5,
+          twinkle: Math.random() * Math.PI * 2
+        };
+      }
+
+      function init() {
+        resize();
+        stars = [];
+        for (var i = 0; i < numStars; i++) {
+          stars.push(createStar());
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (var i = 0; i < stars.length; i++) {
+          var s = stars[i];
+          s.z -= s.speed;
+          s.twinkle += 0.04;
+
+          if (s.z <= 1) {
+            stars[i] = createStar();
+            stars[i].z = width;
+            continue;
+          }
+
+          var k = 280 / s.z;
+          var px = s.x * k + cx;
+          var py = s.y * k + cy;
+
+          if (px < 0 || px > width || py < 0 || py > height) {
+            stars[i] = createStar();
+            stars[i].z = width;
+            continue;
+          }
+
+          var size = Math.max(0.6, (1 - s.z / width) * 3.2);
+          var alpha = Math.min(1, (1 - s.z / width) * (0.7 + 0.3 * Math.sin(s.twinkle)));
+
+          ctx.beginPath();
+          ctx.arc(px, py, size, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 255, 255, ' + alpha.toFixed(2) + ')';
+          ctx.fill();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      init();
+      animate();
+    })();
+  </script>
+</body>
+</html>
